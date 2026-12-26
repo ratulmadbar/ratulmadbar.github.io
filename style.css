@@ -148,7 +148,7 @@
   animation:gear-marquee 42s linear infinite;
   will-change:transform;
 }
-#tools .gear-showcase:hover .gear-track{animation-play-state:paused}
+
 #tools .gear-card{
   flex:0 0 170px;
   min-width:0;
@@ -182,3 +182,9 @@
   #tools .gear-track{animation:none;transform:none}
   #tools .gear-showcase{overflow-x:auto}
 }
+
+
+/* Manual mouse and touch dragging for the moving gear carousel */
+#tools .gear-track{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#tools .gear-track.is-dragging{cursor:grabbing}
+#tools .gear-card img{-webkit-user-drag:none;user-select:none}
