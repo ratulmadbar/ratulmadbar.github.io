@@ -140,5 +140,46 @@
     </section>
   </main>
   <footer class="footer wrap"><a class="logo" href="#home">RM<span>.</span></a><small>© <span id="year"></span> RATUL MADBAR</small><a href="#home">BACK TO TOP ↑</a></footer>
+
+  <script>
+    (() => {
+      const track = document.querySelector('#tools .gear-track');
+      if (!track) return;
+      let animation = null;
+      let pointerStart = 0;
+      let timeStart = 0;
+      let dragging = false;
+
+      track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        animation = track.getAnimations().find(item => item.animationName === 'gear-marquee') || track.getAnimations()[0];
+        if (!animation) return;
+        dragging = true;
+        pointerStart = event.clientX;
+        timeStart = Number(animation.currentTime) || 0;
+        animation.pause();
+        track.classList.add('is-dragging');
+        track.setPointerCapture(event.pointerId);
+      });
+
+      track.addEventListener('pointermove', (event) => {
+        if (!dragging || !animation) return;
+        const travel = Math.max(1, track.scrollWidth / 2);
+        const duration = Number(animation.effect.getTiming().duration) || 42000;
+        animation.currentTime = timeStart - ((event.clientX - pointerStart) / travel) * duration;
+      });
+
+      const finishDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove('is-dragging');
+        if (animation) animation.play();
+      };
+      track.addEventListener('pointerup', finishDrag);
+      track.addEventListener('pointercancel', finishDrag);
+      track.addEventListener('lostpointercapture', finishDrag);
+    })();
+  </script>
+
 </body>
 </html>
