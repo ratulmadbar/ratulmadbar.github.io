@@ -382,3 +382,27 @@
   }
   .project > a .project-image b{right:16px;bottom:16px}
 }
+
+
+/* Selected Work: softly grade cinematic letterbox bands to blend with the glass frame */
+.project > a .project-image::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  z-index:1;
+  pointer-events:none;
+  border-radius:13px;
+  background:linear-gradient(180deg,
+    rgba(125,135,116,.38) 0%,
+    rgba(125,135,116,.12) 9%,
+    rgba(125,135,116,0) 20%,
+    rgba(125,135,116,0) 80%,
+    rgba(125,135,116,.12) 91%,
+    rgba(125,135,116,.38) 100%);
+}
+@media(max-width:760px){
+  .project > a .project-image::after{
+    inset:7px;
+    border-radius:11px;
+  }
+}
