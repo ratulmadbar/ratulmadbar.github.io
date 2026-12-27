@@ -194,3 +194,59 @@
 /* About section portrait image only */
 .about .portrait{position:relative;overflow:hidden;aspect-ratio:4/5;height:auto;min-height:0;align-self:center}
 .about .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}}
+
+
+/* Subtle Liquid Glass treatment: navigation and portfolio filters only */
+.header{
+  background:rgba(245,245,241,.76);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  backdrop-filter:saturate(180%) blur(22px);
+  border-bottom:1px solid rgba(217,219,211,.72);
+  box-shadow:0 8px 28px rgba(23,25,22,.045);
+}
+.nav a:not(.contact-link){
+  border-radius:999px;
+  transition:background .2s ease,opacity .2s ease;
+}
+.nav a:not(.contact-link):hover{
+  background:rgba(255,255,255,.48);
+  opacity:1;
+}
+.nav .contact-link{
+  background:rgba(255,255,255,.34);
+  border-color:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 10px rgba(23,25,22,.045);
+}
+.filters .filter{
+  border-radius:999px;
+  background:rgba(255,255,255,.28);
+  box-shadow:inset 0 0 0 1px rgba(217,219,211,.48);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);
+  backdrop-filter:blur(12px) saturate(150%);
+  transition:background .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.filters .filter.active{
+  background:rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 10px rgba(23,25,22,.07),inset 0 0 0 1px rgba(217,219,211,.72);
+  color:var(--ink);
+}
+@media(max-width:760px){
+  .header{
+    background:rgba(245,245,241,.78);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+  }
+  .nav{
+    background:rgba(245,245,241,.88);
+    -webkit-backdrop-filter:saturate(180%) blur(22px);
+    backdrop-filter:saturate(180%) blur(22px);
+  }
+  .filters .filter{
+    background:rgba(255,255,255,.34);
+  }
+  .filters .filter.active{
+    background:rgba(255,255,255,.84);
+  }
+}
