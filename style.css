@@ -340,3 +340,22 @@
     flex:0 0 auto;
   }
 }
+
+
+/* Selected Work thumbnails: subtle edge gradient to soften letterbox bars */
+.project-image:has(img)::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(35,39,33,.34) 0%,rgba(35,39,33,.10) 7%,transparent 17%),
+    linear-gradient(0deg,rgba(35,39,33,.34) 0%,rgba(35,39,33,.10) 7%,transparent 17%);
+}
+.project-image img{
+  z-index:0;
+}
+.project-image b{
+  z-index:2;
+}
