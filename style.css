@@ -561,3 +561,32 @@
 @media(prefers-reduced-motion:reduce){
   .contact-links a{transition:none!important}
 }
+
+
+/* Photography section: independent gallery filters and restrained empty state */
+.photography-section{border-top:1px solid var(--line);padding-top:95px}
+.photography-section .section-head{margin-bottom:38px}
+.photography-filters{margin-bottom:28px}
+.photo-gallery{min-height:260px;display:grid;grid-template-columns:1fr}
+.photo-empty{
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:40px 24px;
+  text-align:center;
+  border:1px solid rgba(217,219,211,.9);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.58),rgba(228,231,222,.34));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.photo-empty-mark{font-size:28px;line-height:1;color:var(--accent);margin-bottom:18px}
+.photo-empty h3{font:600 17px var(--display);margin:0 0 9px;color:var(--ink)}
+.photo-empty p{max-width:390px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+@media(max-width:760px){
+  .photography-section{padding-top:75px}
+  .photography-section .section-head{margin-bottom:28px}
+  .photo-gallery,.photo-empty{min-height:220px}
+  .photo-empty{padding:32px 20px}
+}
