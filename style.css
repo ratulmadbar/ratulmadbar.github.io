@@ -294,3 +294,41 @@
   .filters .filter{background:rgba(91,98,85,.16)}
   .filters .filter.active{background:rgba(72,80,66,.26)}
 }
+
+
+/* Portfolio filter pills: clearer size, spacing and alignment */
+.filters{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  border-bottom:1px solid var(--line);
+  padding:0 0 18px;
+}
+.filters .filter{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:0 18px;
+  border-radius:999px;
+  font-size:11px;
+  line-height:1;
+  font-weight:600;
+  letter-spacing:.015em;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+@media(max-width:760px){
+  .filters{
+    gap:8px;
+    overflow:visible;
+    white-space:normal;
+    padding-bottom:16px;
+  }
+  .filters .filter{
+    min-height:38px;
+    padding:0 15px;
+    font-size:10px;
+  }
+}
