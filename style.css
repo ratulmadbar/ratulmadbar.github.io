@@ -458,3 +458,38 @@
 @media (max-width: 768px) {
   .hero-photo { object-position: 60% center; }
 }
+
+
+/* Desktop-only pointer interactions: preserve the existing project frame and layout */
+@media (hover:hover) and (pointer:fine) and (min-width:761px) {
+  .project > a .project-image {
+    transition: box-shadow .35s ease, border-color .35s ease;
+  }
+  .project > a .project-image img {
+    transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+    transform-origin:center;
+  }
+  .project > a:hover .project-image img {
+    transform:scale(1.035);
+    filter:saturate(1.04) contrast(1.02);
+  }
+  .project > a:hover .project-image {
+    border-color:rgba(255,255,255,.96);
+    box-shadow:0 16px 36px rgba(35,39,33,.15),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(115,125,109,.12);
+  }
+  .hero-button,
+  .nav .contact-link,
+  .about-copy .under-link {
+    transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
+    will-change:transform;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .project > a .project-image,
+  .project > a .project-image img,
+  .hero-button,
+  .nav .contact-link,
+  .about-copy .under-link {
+    transition:none!important;
+  }
+}
