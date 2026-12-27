@@ -452,3 +452,9 @@
   22%,62%{box-shadow:0 0 0 5px rgba(112,126,99,.34),0 12px 36px rgba(45,54,38,.18)}
 }
 @media(prefers-reduced-motion:reduce){#showreel:target{animation:none;box-shadow:0 0 0 3px rgba(112,126,99,.34)}}
+
+
+/* Mobile Hero: shift the crop slightly left to reveal Ratul and the camera */
+@media (max-width: 768px) {
+  .hero-photo { object-position: 60% center; }
+}
