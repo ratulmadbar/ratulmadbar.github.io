@@ -127,7 +127,7 @@ const menuButton=document.querySelector('.menu-toggle');const nav=document.query
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const measure = () => {
-    cycleWidth = track.scrollWidth / 2;
+    cycleWidth = track.children[originalCards.length].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
     if (cycleWidth > 0) {
       offset = ((offset % cycleWidth) + cycleWidth) % cycleWidth;
       track.style.transform = `translate3d(${-offset}px,0,0)`;
