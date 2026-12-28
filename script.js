@@ -95,3 +95,113 @@ const menuButton=document.querySelector('.menu-toggle');const nav=document.query
     if (event.key === 'Escape') closeModal();
   });
 })();
+
+
+/* Smooth, seamless and draggable equipment carousel */
+(() => {
+  const track = document.querySelector('#tools .gear-track');
+  if (!track) return;
+
+  const originalCards = [...track.children];
+  if (originalCards.length < 2) return;
+
+  const cloneSet = document.createDocumentFragment();
+  originalCards.forEach((card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('img').forEach((img) => img.alt = '');
+    cloneSet.append(clone);
+  });
+  track.append(cloneSet);
+
+  let cycleWidth = 0;
+  let offset = 0;
+  let lastTime = 0;
+  let animationFrame = 0;
+  let dragging = false;
+  let pointerStartX = 0;
+  let startOffset = 0;
+  let activePointerId = null;
+  let moved = false;
+  const speed = 18;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const measure = () => {
+    cycleWidth = track.scrollWidth / 2;
+    if (cycleWidth > 0) {
+      offset = ((offset % cycleWidth) + cycleWidth) % cycleWidth;
+      track.style.transform = `translate3d(${-offset}px,0,0)`;
+    }
+  };
+
+  const render = (time) => {
+    if (!lastTime) lastTime = time;
+    const delta = Math.min((time - lastTime) / 1000, 0.05);
+    lastTime = time;
+    if (!dragging && !reducedMotion.matches && cycleWidth > 0) {
+      offset = (offset + speed * delta) % cycleWidth;
+      track.style.transform = `translate3d(${-offset}px,0,0)`;
+    }
+    animationFrame = window.requestAnimationFrame(render);
+  };
+
+  const start = () => {
+    if (!animationFrame) animationFrame = window.requestAnimationFrame(render);
+  };
+
+  const stop = () => {
+    if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    lastTime = 0;
+  };
+
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragging = true;
+    moved = false;
+    activePointerId = event.pointerId;
+    pointerStartX = event.clientX;
+    startOffset = offset;
+    track.classList.add('is-dragging');
+    if (event.pointerType === 'mouse') track.setPointerCapture(event.pointerId);
+  });
+
+  track.addEventListener('pointermove', (event) => {
+    if (!dragging || event.pointerId !== activePointerId) return;
+    const distance = event.clientX - pointerStartX;
+    if (Math.abs(distance) > 4) moved = true;
+    if (event.pointerType === 'touch' && Math.abs(distance) > 8) {
+      try { track.setPointerCapture(event.pointerId); } catch (_) {}
+    }
+    if (moved && cycleWidth > 0) {
+      offset = ((startOffset - distance) % cycleWidth + cycleWidth) % cycleWidth;
+      track.style.transform = `translate3d(${-offset}px,0,0)`;
+    }
+  });
+
+  const endDrag = (event) => {
+    if (!dragging || (event && event.pointerId !== activePointerId)) return;
+    dragging = false;
+    activePointerId = null;
+    track.classList.remove('is-dragging');
+    lastTime = 0;
+  };
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('lostpointercapture', endDrag);
+
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(track);
+  } else {
+    window.addEventListener('resize', measure, { passive:true });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  measure();
+  start();
+})();
