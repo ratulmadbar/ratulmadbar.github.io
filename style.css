@@ -145,7 +145,8 @@
   gap:12px;
   padding:16px 0 12px;
   overflow:visible;
-  animation:gear-marquee 42s linear infinite;
+  animation:none;
+  transform:translate3d(0,0,0);
   will-change:transform;
 }
 
@@ -167,10 +168,6 @@
 #tools .gear-card>div{padding:11px 12px 13px;border-top:1px solid var(--line)}
 #tools .gear-card span{display:block;font-size:7px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
 #tools .gear-card h3{font:600 12px var(--display);line-height:1.35;margin:0;color:var(--ink)}
-@keyframes gear-marquee{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
 @media(max-width:760px){
   .details#tools{grid-template-columns:1fr;gap:28px;padding:75px 0}
   #tools .tools-intro{max-width:100%}
