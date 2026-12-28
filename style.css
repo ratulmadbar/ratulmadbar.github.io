@@ -608,3 +608,33 @@
 @media(prefers-reduced-motion:reduce){
   .photo-card,.photo-image img{transition:none!important}
 }
+
+
+/* Desktop-only translucent 3D Glass Arrow cursor */
+@media (hover:hover) and (pointer:fine) and (min-width:761px) {
+  body.has-glass-arrow-cursor,
+  body.has-glass-arrow-cursor * { cursor:none !important; }
+  .glass-arrow-cursor {
+    position:fixed;
+    z-index:99999;
+    top:0;
+    left:0;
+    width:42px;
+    height:48px;
+    pointer-events:none;
+    opacity:0;
+    transform:translate3d(-100px,-100px,0) rotate(-8deg);
+    transform-origin:24% 20%;
+    will-change:transform,opacity;
+    filter:drop-shadow(0 3px 5px rgba(31,39,48,.22)) drop-shadow(0 0 8px rgba(206,220,239,.38));
+    transition:opacity .18s ease, filter .22s ease;
+  }
+  .glass-arrow-cursor.is-visible { opacity:1; }
+  .glass-arrow-cursor svg { display:block;width:100%;height:100%;overflow:visible; }
+  .glass-arrow-cursor.is-hovering {
+    filter:drop-shadow(0 4px 7px rgba(31,39,48,.24)) drop-shadow(0 0 11px rgba(206,220,239,.52));
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .glass-arrow-cursor { transition:none !important; }
+}
