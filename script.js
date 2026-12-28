@@ -33,60 +33,48 @@ const menuButton=document.querySelector('.menu-toggle');const nav=document.query
   cursor.setAttribute('aria-hidden', 'true');
   cursor.innerHTML = `<svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="glassArrowFill" x1="7" y1="5" x2="39" y2="48" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
-        <stop offset=".48" stop-color="#dce9f8" stop-opacity=".12"/>
-        <stop offset="1" stop-color="#8da4c1" stop-opacity=".24"/>
+      <linearGradient id="glassArrowFill" x1="6" y1="4" x2="40" y2="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f8fbf8" stop-opacity=".9"/>
+        <stop offset=".42" stop-color="#aebbb0" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#59675e" stop-opacity=".42"/>
       </linearGradient>
-      <linearGradient id="glassArrowEdge" x1="8" y1="4" x2="40" y2="48" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#ffffff"/>
-        <stop offset=".35" stop-color="#c9d7e9"/>
-        <stop offset=".72" stop-color="#8297b2"/>
-        <stop offset="1" stop-color="#ffffff"/>
+      <linearGradient id="glassArrowEdge" x1="5" y1="4" x2="42" y2="49" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#52645a"/>
+        <stop offset=".28" stop-color="#f7faf6"/>
+        <stop offset=".62" stop-color="#829487"/>
+        <stop offset="1" stop-color="#3e5046"/>
       </linearGradient>
-      <linearGradient id="glassArrowInner" x1="12" y1="10" x2="31" y2="44" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#ffffff" stop-opacity=".9"/>
-        <stop offset="1" stop-color="#b9cce3" stop-opacity=".16"/>
+      <linearGradient id="glassArrowFacet" x1="9" y1="8" x2="32" y2="47" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".55" stop-color="#dce6dc" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#718277" stop-opacity=".18"/>
       </linearGradient>
-      <filter id="glassArrowBlur" x="-50%" y="-40%" width="200%" height="190%">
-        <feGaussianBlur stdDeviation="1.25"/>
-      </filter>
     </defs>
-    <path d="M5.5 4.7C4.3 3.8 2.8 4.9 3.2 6.4L17.1 49.2c.6 1.8 3.1 2 4 .3l7.1-14.2 13.8-5.7c1.8-.8 1.5-3.3-.4-3.9L5.5 4.7Z" fill="url(#glassArrowFill)" stroke="#dce8f7" stroke-opacity=".62" stroke-width="4.2" filter="url(#glassArrowBlur)"/>
-    <path d="M5.5 4.7C4.3 3.8 2.8 4.9 3.2 6.4L17.1 49.2c.6 1.8 3.1 2 4 .3l7.1-14.2 13.8-5.7c1.8-.8 1.5-3.3-.4-3.9L5.5 4.7Z" fill="url(#glassArrowFill)" stroke="url(#glassArrowEdge)" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M6.8 7.2 38.1 29.4 27.1 33.8 20 47.2 6.8 7.2Z" fill="none" stroke="url(#glassArrowInner)" stroke-width="1.15" stroke-linejoin="round"/>
-    <path d="M6.7 7.1 37.6 29.2" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.25" stroke-linecap="round"/>
-    <path d="m18.8 47.3 7.2-13.7" stroke="#ffffff" stroke-opacity=".82" stroke-width="1.1" stroke-linecap="round"/>
-    <path d="m28.1 33.1 10.2-4.1" stroke="#ffffff" stroke-opacity=".58" stroke-width=".9" stroke-linecap="round"/>
-    <circle cx="6.2" cy="6.8" r="1.15" fill="#fff" fill-opacity=".95"/>
+    <path d="M5.5 4.7C4.3 3.8 2.8 4.9 3.2 6.4L17.1 49.2c.6 1.8 3.1 2 4 .3l7.1-14.2 13.8-5.7c1.8-.8 1.5-3.3-.4-3.9L5.5 4.7Z" fill="url(#glassArrowFill)" stroke="#34483d" stroke-opacity=".42" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M5.5 4.7C4.3 3.8 2.8 4.9 3.2 6.4L17.1 49.2c.6 1.8 3.1 2 4 .3l7.1-14.2 13.8-5.7c1.8-.8 1.5-3.3-.4-3.9L5.5 4.7Z" fill="url(#glassArrowFill)" stroke="url(#glassArrowEdge)" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M7.2 8.1 37.7 29.3 27 33.6 19.8 47.1 7.2 8.1Z" fill="url(#glassArrowFacet)" stroke="#ffffff" stroke-opacity=".72" stroke-width="1.05" stroke-linejoin="round"/>
+    <path d="M6.8 7.1 37.5 29.1" stroke="#ffffff" stroke-opacity=".98" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="m18.8 47.1 7.1-13.5" stroke="#f8fff8" stroke-opacity=".9" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="m28.1 33.1 10.1-4.1" stroke="#34483d" stroke-opacity=".56" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="6.2" cy="6.8" r="1.1" fill="#ffffff"/>
   </svg>`;
   document.body.append(cursor);
   document.body.classList.add('has-glass-arrow-cursor');
 
-  let x = -100, y = -100, targetX = x, targetY = y, raf = 0;
-  let angle = -8, targetAngle = angle;
-  const render = () => {
-    const easing = reducedMotion.matches ? 1 : .24;
-    x += (targetX - x) * easing;
-    y += (targetY - y) * easing;
-    angle += (targetAngle - angle) * (reducedMotion.matches ? 1 : .2);
-    cursor.style.transform = `translate3d(${x - 4}px,${y - 5}px,0) rotate(${angle}deg)`;
-    if (Math.abs(targetX - x) > .15 || Math.abs(targetY - y) > .15 || Math.abs(targetAngle - angle) > .15) {
-      raf = requestAnimationFrame(render);
-    } else {
-      raf = 0;
-    }
+  let latestX = -100, latestY = -100, latestAngle = 0, frame = 0;
+  const paint = () => {
+    cursor.style.transform = `translate3d(${latestX - 4}px,${latestY - 5}px,0) rotate(${latestAngle}deg)`;
+    frame = 0;
   };
-  const move = (event) => {
-    const dx = event.clientX - targetX;
-    const dy = event.clientY - targetY;
-    targetX = event.clientX;
-    targetY = event.clientY;
-    targetAngle = reducedMotion.matches ? -8 : Math.max(-16, Math.min(8, dx * .12));
+  document.addEventListener('pointermove', (event) => {
+    const dx = event.movementX || 0;
+    latestX = event.clientX;
+    latestY = event.clientY;
+    latestAngle = reducedMotion.matches ? 0 : Math.max(-7, Math.min(7, dx * .045));
     cursor.classList.add('is-visible');
-    if (!raf) raf = requestAnimationFrame(render);
-  };
-  document.addEventListener('pointermove', move, { passive:true });
+    if (!frame) frame = requestAnimationFrame(paint);
+  }, { passive:true });
+
   document.addEventListener('pointerover', (event) => {
     if (event.target.closest('a,button,[role="button"],input,textarea,select')) cursor.classList.add('is-hovering');
   }, { passive:true });
