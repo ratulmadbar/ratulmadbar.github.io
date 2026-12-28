@@ -163,16 +163,13 @@ const menuButton=document.querySelector('.menu-toggle');const nav=document.query
     pointerStartX = event.clientX;
     startOffset = offset;
     track.classList.add('is-dragging');
-    if (event.pointerType === 'mouse') track.setPointerCapture(event.pointerId);
+    try { track.setPointerCapture(event.pointerId); } catch (_) {}
   });
 
   track.addEventListener('pointermove', (event) => {
     if (!dragging || event.pointerId !== activePointerId) return;
     const distance = event.clientX - pointerStartX;
     if (Math.abs(distance) > 4) moved = true;
-    if (event.pointerType === 'touch' && Math.abs(distance) > 8) {
-      try { track.setPointerCapture(event.pointerId); } catch (_) {}
-    }
     if (moved && cycleWidth > 0) {
       offset = ((startOffset - distance) % cycleWidth + cycleWidth) % cycleWidth;
       track.style.transform = `translate3d(${-offset}px,0,0)`;
