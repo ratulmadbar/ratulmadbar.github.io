@@ -20,3 +20,78 @@ const menuButton=document.querySelector('.menu-toggle');const nav=document.query
     });
   });
 })();
+
+
+/* Selected Work YouTube modal player */
+(() => {
+  const projectLinks = document.querySelectorAll('#portfolio .project > a[href]');
+  if (!projectLinks.length) return;
+
+  const modal = document.createElement('div');
+  modal.className = 'video-modal';
+  modal.setAttribute('aria-hidden', 'true');
+  modal.innerHTML = `
+    <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-label="Project video player">
+      <button class="video-modal__close" type="button" aria-label="Close video">×</button>
+      <div class="video-modal__frame"></div>
+    </div>`;
+  document.body.append(modal);
+
+  const frame = modal.querySelector('.video-modal__frame');
+  const closeButton = modal.querySelector('.video-modal__close');
+  let lastTrigger = null;
+
+  const getVideoId = (url) => {
+    try {
+      const parsed = new URL(url, window.location.href);
+      if (parsed.hostname === 'youtu.be' || parsed.hostname.endsWith('.youtu.be')) {
+        return parsed.pathname.split('/').filter(Boolean)[0] || null;
+      }
+      if (parsed.hostname.includes('youtube.com')) {
+        if (parsed.pathname === '/watch') return parsed.searchParams.get('v');
+        const parts = parsed.pathname.split('/').filter(Boolean);
+        if (['embed','shorts','live'].includes(parts[0])) return parts[1] || null;
+      }
+    } catch (_) {}
+    return null;
+  };
+
+  const closeModal = () => {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('video-modal-open');
+    frame.replaceChildren();
+    if (lastTrigger) lastTrigger.focus({ preventScroll:true });
+  };
+
+  projectLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const videoId = getVideoId(link.href);
+      if (!videoId) return;
+      event.preventDefault();
+      lastTrigger = link;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = link.getAttribute('aria-label') || link.querySelector('img')?.alt || 'Portfolio project video';
+      iframe.loading = 'eager';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('video-modal-open');
+      closeButton.focus({ preventScroll:true });
+    });
+  });
+
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeModal();
+  });
+})();
