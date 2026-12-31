@@ -212,7 +212,19 @@
   (() => {
     const countElement = document.querySelector('.footer-visitor-count');
     if (!countElement) return;
-    fetch('https://counterapi.com/api/ratulmadbar.github.io/view/site-unique-visitors?unique=true')
+    let visitorId;
+    try {
+      const storageKey = 'ratulmadbar_unique_visitor_id';
+      visitorId = localStorage.getItem(storageKey);
+      if (!visitorId) {
+        visitorId = crypto.randomUUID();
+        localStorage.setItem(storageKey, visitorId);
+      }
+    } catch {
+      countElement.textContent = '—';
+      return;
+    }
+    fetch('https://counterapi.com/api/ratulmadbar.github.io/view/site-unique-visitors?unique=true&userId=' + encodeURIComponent(visitorId))
       .then((response) => {
         if (!response.ok) throw new Error('Visitor counter unavailable');
         return response.json();
