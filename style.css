@@ -451,9 +451,19 @@
 @media(prefers-reduced-motion:reduce){#showreel:target{animation:none;box-shadow:0 0 0 3px rgba(112,126,99,.34)}}
 
 
-/* Mobile Hero: shift the crop slightly left to reveal Ratul and the camera */
+/* Mobile Hero & responsive image positioning: keep Ratul, camera and monitor framed across desktop, tablet and mobile */
+.hero.wrap { width: 100%; max-width: none; }
+.hero-photo { object-position: 56% 24%; transition: object-position .35s ease; }
+@media (max-width: 1024px) {
+  .hero-photo { object-position: 52% 22%; }
+}
 @media (max-width: 768px) {
-  .hero-photo { object-position: 60% center; }
+  .hero-stage { min-height: 0; height: auto; }
+  .hero-content { min-height: clamp(540px, 72svh, 620px); }
+  .hero-photo { object-position: 55% 18%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { transition: none !important; }
 }
 
 
