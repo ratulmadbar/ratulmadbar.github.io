@@ -199,7 +199,35 @@
       </div>
     </section>
   </main>
-  <footer class="footer wrap"><a class="logo" href="#home">Ratul Madbar<span>.</span></a><small>© <span id="year"></span> RATUL MADBAR</small><a href="#home">BACK TO TOP ↑</a></footer>
+  <footer class="footer wrap">
+  <a class="logo" href="#home">Ratul Madbar<span>.</span></a>
+  <small class="footer-copyright">© <span id="year"></span> RATUL MADBAR</small>
+  <div class="footer-visitors" aria-label="Unique website visitors">
+    <span class="footer-visitors-label">UNIQUE VISITORS</span>
+    <span class="footer-visitor-count" aria-live="polite">—</span>
+  </div>
+  <a class="footer-back-top" href="#home">BACK TO TOP ↑</a>
+</footer>
+<script>
+  (() => {
+    const countElement = document.querySelector('.footer-visitor-count');
+    if (!countElement) return;
+    fetch('https://counterapi.com/api/ratulmadbar.github.io/view/site-unique-visitors?unique=true')
+      .then((response) => {
+        if (!response.ok) throw new Error('Visitor counter unavailable');
+        return response.json();
+      })
+      .then((data) => {
+        const count = Number(data.value);
+        if (Number.isFinite(count)) {
+          countElement.textContent = new Intl.NumberFormat().format(count);
+        }
+      })
+      .catch(() => {
+        countElement.textContent = '—';
+      });
+  })();
+</script>
 
   <script>
     (() => {
