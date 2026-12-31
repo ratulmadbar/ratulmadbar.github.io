@@ -696,3 +696,79 @@ body.video-modal-open{overflow:hidden}
   .footer-visitors { gap: 5px; }
   .footer-visitors-label { letter-spacing: .06em; }
 }
+
+
+/* Selected Work card treatment: image-only frame, category label and play control */
+#portfolio .project > a .project-image{
+  padding:0!important;
+  border:0!important;
+  border-radius:18px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#portfolio .project > a .project-image img{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  border-radius:18px!important;
+}
+#portfolio .project > a .project-image::after{content:none!important}
+#portfolio .project .project-badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  min-height:25px;
+  padding:0 10px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  background:rgba(18,20,18,.72);
+  color:#fff;
+  font:600 8px/1 var(--sans);
+  letter-spacing:.12em;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+#portfolio .project > a .project-image b.project-play{
+  right:14px;
+  bottom:14px;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  padding-left:2px;
+  border:0;
+  border-radius:50%;
+  background:#fff;
+  color:#20231e;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+  font:700 13px/1 var(--sans);
+}
+#portfolio .filters .filter{
+  min-height:34px;
+  padding:0 14px;
+  border-radius:999px;
+  color:var(--muted);
+  background:transparent;
+  font-weight:500;
+  transition:background .2s ease,color .2s ease;
+}
+#portfolio .filters .filter.active{
+  background:#20231e;
+  color:#fff;
+  font-weight:600;
+}
+@media(max-width:760px){
+  #portfolio .project > a .project-image,
+  #portfolio .project > a .project-image img{border-radius:14px!important}
+  #portfolio .project .project-badge{top:11px;left:11px}
+  #portfolio .project > a .project-image b.project-play{right:11px;bottom:11px;width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  #portfolio .filters .filter{transition:none!important}
+}
