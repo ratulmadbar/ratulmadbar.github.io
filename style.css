@@ -592,6 +592,88 @@
 }
 @media(prefers-reduced-motion:reduce){#showreel:target{animation:none;box-shadow:0 0 0 3px rgba(112,126,99,.34)}}
 
+/* Showreel dark band, rounded 16:9 frame and centered white play button */
+.hero .reel-band{width:100%;background:#111310;padding:40px 0 46px}
+#showreel.reel{
+  width:min(1240px,calc(100% - 96px));
+  margin:0 auto;
+  aspect-ratio:16/9;
+  border-radius:18px;
+  overflow:hidden;
+  position:relative;
+  background:#171916;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 22px 60px rgba(0,0,0,.42);
+}
+.reel-facade{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  padding:0;
+  margin:0;
+  background:#171916;
+  cursor:pointer;
+  display:block;
+}
+.reel-facade img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:brightness(.82) contrast(1.03);
+  transition:transform .45s ease,filter .35s ease;
+}
+.reel-facade::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center,rgba(15,17,14,.10) 0%,rgba(15,17,14,.42) 100%);
+  pointer-events:none;
+}
+.reel-play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  z-index:2;
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  background:#f5f5f1;
+  box-shadow:0 12px 34px rgba(0,0,0,.40);
+  transform:translate(-50%,-50%);
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.reel-play::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-38%,-50%);
+  width:0;
+  height:0;
+  border-style:solid;
+  border-width:10px 0 10px 18px;
+  border-color:transparent transparent transparent #171916;
+}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  .reel-facade:hover img{transform:scale(1.02);filter:brightness(.9) contrast(1.03)}
+  .reel-facade:hover .reel-play{transform:translate(-50%,-50%) scale(1.08);background:#fff;box-shadow:0 14px 38px rgba(0,0,0,.48)}
+}
+@media(max-width:768px){
+  .hero .reel-band{padding:24px 0 28px}
+  #showreel.reel{width:calc(100% - 36px);border-radius:14px;aspect-ratio:16/9}
+  .reel-play{width:56px;height:56px}
+  .reel-play::before{border-width:8px 0 8px 14px}
+}
+@media(max-width:420px){
+  #showreel.reel{width:calc(100% - 32px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .reel-facade img,.reel-play{transition:none!important}
+}
+
 
 /* Mobile Hero & responsive image positioning: keep Ratul, camera and monitor framed across desktop, tablet and mobile */
 .hero.wrap { width: 100%; max-width: none; }

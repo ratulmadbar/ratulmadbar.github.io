@@ -202,3 +202,24 @@ const menuButton=document.querySelector('.menu-toggle');const nav=document.query
   measure();
   start();
 })();
+
+
+/* Showreel click-to-play YouTube facade */
+(() => {
+  const reel = document.querySelector('#showreel[data-youtube-id]');
+  const trigger = reel?.querySelector('.reel-facade');
+  if (!reel || !trigger) return;
+
+  trigger.addEventListener('click', () => {
+    const videoId = reel.dataset.youtubeId;
+    if (!videoId) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+    iframe.title = reel.dataset.videoTitle || 'Showreel video';
+    iframe.loading = 'eager';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    reel.replaceChildren(iframe);
+  }, { once: true });
+})();
