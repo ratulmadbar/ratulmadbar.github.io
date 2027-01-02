@@ -453,7 +453,7 @@
 
 /* Mobile Hero & responsive image positioning: keep Ratul, camera and monitor framed across desktop, tablet and mobile */
 .hero.wrap { width: 100%; max-width: none; }
-.hero-photo { object-position: 56% 24%; transition: object-position .35s ease; }
+.hero-photo { object-position: 56% 48%; transition: object-position .35s ease; }
 @media (max-width: 1024px) {
   .hero-photo { object-position: 52% 22%; }
 }
