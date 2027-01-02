@@ -404,6 +404,145 @@
   }
 }
 
+/* Selected Work refresh: black active filter pill, edge-to-edge 16:9 thumbnails, category pills & solid play button */
+#portfolio .filters{
+  border-bottom:0;
+  padding:0 0 22px;
+  gap:8px;
+}
+#portfolio .filters .filter{
+  min-height:36px;
+  padding:0 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.68);
+  border:1px solid #d9dbd3;
+  box-shadow:none;
+  color:#4f544b;
+  font-size:11px;
+  font-weight:500;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+#portfolio .filters .filter:hover{
+  background:#fff;
+  color:#171916;
+  border-color:#bfc3b8;
+}
+#portfolio .filters .filter.active{
+  background:#171916;
+  border-color:#171916;
+  color:#f5f5f1;
+  font-weight:600;
+  box-shadow:0 4px 12px rgba(23,25,22,.16);
+}
+#portfolio .grid{
+  gap:34px 24px;
+}
+#portfolio .project > a .project-image{
+  height:auto;
+  aspect-ratio:16/9;
+  padding:0;
+  border:0;
+  border-radius:16px;
+  background:#171916;
+  box-shadow:0 10px 26px rgba(23,25,22,.10);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  overflow:hidden;
+}
+#portfolio .project > a .project-image img{
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  border-radius:0;
+  object-fit:cover;
+}
+#portfolio .project > a .project-image::after{
+  content:none;
+  display:none;
+}
+#portfolio .project > a .project-image::before{
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:2;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(15,17,14,.74);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  color:#f5f5f1;
+  font:600 9.5px/1 var(--sans);
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+#portfolio .project[data-category="promo-video"] > a .project-image::before{content:"Promo Video"}
+#portfolio .project[data-category="commercial"] > a .project-image::before{content:"Commercial"}
+#portfolio .project[data-category="documentary"] > a .project-image::before{content:"Documentary"}
+#portfolio .project[data-category="short-film"] > a .project-image::before{content:"Short Film"}
+#portfolio .project[data-category="other"] > a .project-image::before{content:"Other"}
+#portfolio .project > a .project-image b{
+  right:14px;
+  bottom:14px;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:#f5f5f1;
+  color:transparent;
+  font-size:0;
+  line-height:0;
+  overflow:hidden;
+  display:block;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease;
+}
+#portfolio .project > a .project-image b::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:0;
+  height:0;
+  transform:translate(-38%,-50%);
+  border-style:solid;
+  border-width:6.5px 0 6.5px 11px;
+  border-color:transparent transparent transparent #171916;
+}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  #portfolio .project > a:hover .project-image b{
+    transform:scale(1.08);
+    background:#fff;
+    box-shadow:0 10px 26px rgba(0,0,0,.34);
+  }
+}
+@media(max-width:760px){
+  #portfolio .project > a .project-image{
+    border-radius:14px;
+    aspect-ratio:16/9;
+    max-height:none;
+  }
+  #portfolio .project > a .project-image::before{
+    top:11px;
+    left:11px;
+    padding:4px 10px;
+    font-size:8.5px;
+  }
+  #portfolio .project > a .project-image b{
+    right:11px;
+    bottom:11px;
+    width:40px;
+    height:40px;
+  }
+  #portfolio .project > a .project-image b::before{
+    border-width:5.5px 0 5.5px 9.5px;
+  }
+}
+
 /* Hero refresh: scoped layout, typography, CTA buttons and responsive image treatment */
 .hero-stage{min-height:min(800px,calc(100svh - 82px))}
 .hero-photo{object-position:72% center}
